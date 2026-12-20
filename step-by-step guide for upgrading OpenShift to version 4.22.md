@@ -39,7 +39,7 @@ storage                                    4.21.18   True        False         F
 ... [All 33+ operators report AVAILABLE: True, PROGRESSING: False, DEGRADED: False]
 ```
 
-Check the node pools:
+Check the node pools: MachineConfigPool mcp
 ```bash
 oc get mcp
 ```
@@ -267,8 +267,13 @@ worker-3.ocp.example.com Ready    worker   120d   v1.31.x
   * As part of our standard operating procedure (SOP), we check the **Red Hat Operator Compatibility Matrix** prior to cluster upgrades.
   * Always upgrade all OperatorHub add-ons and CSI drivers to versions supporting the target OpenShift release **before** initiating the cluster-wide upgrade.
   * 
-1 Sources-
 
+The prerequisites focus on verifying cluster health, backing up etcd, validating the upgrade path, ensuring operator compatibility, and auditing deprecated APIs and PodDisruptionBudgets to prevent worker drain blockages.
+
+ 
+The post-requisites focus on verifying that all ClusterOperators and MachineConfigPools have settled into an updated and non-degraded state, checking node versions, verifying application health, and testing disaster recovery and monitoring telemetry
 1. Product Life Cycles
+
+2. 
 https://access.redhat.com/product-life-cycles?product=Red%20Hat%20OpenShift%20Container%20Platform
 Provides General Availability (GA), Full Support, Maintenance Support, Extended Update Support (EUS), and End of Life (EOL) dates for Red Hat products, including Red Hat Enterprise Linux (RHEL) and OpenShift Container Platform. Use to determine version support status and product timelines.
